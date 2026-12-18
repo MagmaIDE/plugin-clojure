@@ -11,7 +11,6 @@
    :entry "main.janet"
    :languages ["clojure"]
    :extensions {"clojure" ["clj" "cljs" "cljc" "edn"]}
-   :lsp {"clojure" {:markers ["deps.edn" "project.clj" "shadow-cljs.edn" "bb.edn"] :single-file true}}
    :toolchains [{:id "clojure.deps"
                  :language "clojure"
                  :detect ["deps.edn"]

@@ -3,8 +3,6 @@
 # those capabilities when it later fires.
 
 (semantic/register-provider "clojure" "treesitter")
-(semantic/register-provider "clojure" "lsp")
-
 # ── Major mode ───────────────────────────────────────────────────────────────
 
 (major-mode/define "clojure-mode"
@@ -16,8 +14,6 @@
             (option/set-local "indent-width" width))})
 
 # ── Formatting ───────────────────────────────────────────────────────────────
-
-(formatter/register "clojure" {:command "cljstyle" :args @["pipe"]})
 
 # ── Test detection (`(deftest name ...)`) & run-gutter ───────────────────────
 
@@ -73,3 +69,5 @@
 (keymap/set "g t" "lsp-type-definition" :clojure-mode)
 (keymap/set "space c t" "clojure-run-test-at-cursor" :clojure-mode)
 (keymap/set "space c l" "clojure-lint" :clojure-mode)
+
+(dofile (string (dyn :magma/plugin-dir) "/intel.janet"))
